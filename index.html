@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rama-Safwan | عالم العدسات الفاخرة</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #d4af37;
+            --primary-hover: #b3922b;
+            --bg-dark: #0b0c10;
+            --bg-card: #15171e;
+            --bg-glass: rgba(21, 23, 30, 0.85);
+            --text-main: #ffffff;
+            --text-muted: #a0a5b1;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* شريط التنقل العلوي */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(11, 12, 16, 0.95);
+            backdrop-filter: blur(10px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 6%;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .menu-icon {
+            font-size: 22px;
+            color: var(--primary);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .menu-icon:hover {
+            color: var(--text-main);
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: 900;
+            color: var(--primary);
+            letter-spacing: 1px;
+            text-decoration: none;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav ul li a {
+            color: var(--text-main);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        nav ul li a:hover {
+            color: var(--primary);
+        }
+
+        .header-icons {
+            display: flex;
+            gap: 20px;
+            font-size: 20px;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .header-icons i {
+            transition: var(--transition);
+        }
+
+        .header-icons i:hover {
+            color: var(--primary);
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -8px;
+            right: -10px;
+            background: var(--primary);
+            color: var(--bg-dark);
+            font-size: 12px;
+            font-weight: 700;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* واجهة الترحيب الضخمة */
+        .hero {
+            height: 90vh;
+            background: linear-gradient(rgba(11, 12, 16, 0.7), rgba(11, 12, 16, 0.9)), 
+                        url('https://images.unsplash.com/photo-1596701780206-a564bb7c801a?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            margin-top: 70px;
+        }
+
+        .hero h1 {
+            font-size: 52px;
+            font-weight: 900;
+            margin-bottom: 15px;
+            color: var(--text-main);
+        }
+
+        .hero h1 span {
+            color: var(--primary);
+        }
+
+        .hero p {
+            font-size: 20px;
+            color: var(--text-muted);
+            max-width: 700px;
+            margin-bottom: 35px;
+        }
+
+        .btn {
+            background-color: var(--primary);
+            color: var(--bg-dark);
+            padding: 14px 35px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 16px;
+            text-decoration: none;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-3px);
+        }
+
+        /* الأقسام العامة */
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 80px 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 36px;
+            font-weight: 800;
+            margin-bottom: 10px;
+            color: var(--text-main);
+        }
+
+        .section-title p {
+            color: var(--text-muted);
+            font-size: 16px;
+        }
+
+        /* شبكة المنتجات الضخمة */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background-color: var(--bg-card);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(212, 175, 55, 0.4);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.6);
+        }
+
+        .product-img-wrapper {
+            position: relative;
+            overflow: hidden;
+            height: 280px;
+        }
+
+        .product-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .product-card:hover .product-img {
+            transform: scale(1.05);
+        }
+
+        .tag {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--primary);
+            color: var(--bg-dark);
+            padding: 5px 12px;
+            font-size: 12px;
+            font-weight: 700;
+            border-radius: 20px;
+        }
+
+        .product-info {
+            padding: 25px;
+        }
+
+        .product-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .product-desc {
+            color: var(--text-muted);
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 15px;
+        }
+
+        .product-price {
+            color: var(--primary);
+            font-size: 22px;
+            font-weight: 900;
+        }
+
+        .add-to-cart-btn {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            padding: 8px 18px;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .add-to-cart-btn:hover {
+            background: var(--primary);
+            color: var(--bg-dark);
+        }
+
+        /* قسم المميزات */
+        .features-section {
+            background: var(--bg-card);
+            padding: 80px 20px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .feature-box {
+            text-align: center;
+            padding: 30px;
+        }
+
+        .feature-box i {
+            font-size: 40px;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .feature-box h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .feature-box p {
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        /* سلة المشتريات الجانبية */
+        .cart-drawer {
+            position: fixed;
+            top: 0;
+            left: -400px;
+            width: 380px;
+            height: 100%;
+            background: var(--bg-card);
+            z-index: 2000;
+            box-shadow: 5px 0 25px rgba(0,0,0,0.8);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            padding: 30px;
+            border-left: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .cart-drawer.active {
+            left: 0;
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+
+        .close-cart {
+            font-size: 20px;
+            cursor: pointer;
+            color: var(--text-muted);
+            transition: var(--transition);
+        }
+
+        .close-cart:hover {
+            color: var(--primary);
+        }
+
+        .cart-items {
+            flex-grow: 1;
+            overflow-y: auto;
+            margin-bottom: 20px;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255,255,255,0.03);
+            padding: 10px 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .cart-total {
+            font-size: 18px;
+            font-weight: 700;
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 15px;
+        }
+
+        /* القائمة المنسدلة الجانبية للموقع (الموبايل/القائمة) */
+        .menu-drawer {
+            position: fixed;
+            top: 0;
+            right: -350px;
+            width: 320px;
+            height: 100%;
+            background: var(--bg-card);
+            z-index: 2000;
+            box-shadow: -5px 0 25px rgba(0,0,0,0.8);
+            transition: var(--transition);
+            padding: 40px 30px;
+            border-right: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .menu-drawer.active {
+            right: 0;
+        }
+
+        .menu-drawer ul {
+            list-style: none;
+            margin-top: 40px;
+        }
+
+        .menu-drawer ul li {
+            margin-bottom: 20px;
+        }
+
+        .menu-drawer ul li a {
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: 700;
+            transition: var(--transition);
+            display: block;
+        }
+
+        .menu-drawer ul li a:hover {
+            color: var(--primary);
+            transform: translateX(-5px);
+        }
+
+        .close-menu {
+            font-size: 22px;
+            cursor: pointer;
+            color: var(--text-muted);
+            float: left;
+        }
+
+        /* تذييل الصفحة الضخم */
+        footer {
+            background-color: var(--bg-card);
+            padding: 60px 8% 30px;
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            max-width: 1300px;
+            margin: 0 auto 40px;
+        }
+
+        .footer-col h3 {
+            color: var(--primary);
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+
+        .footer-col p, .footer-col ul li a {
+            color: var(--text-muted);
+            font-size: 14px;
+            text-decoration: none;
+            margin-bottom: 10px;
+            display: block;
+            transition: var(--transition);
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--primary);
+        }
+
+        .social-icons-footer {
+            display: flex;
+            gap: 15px;
+            font-size: 20px;
+            margin-top: 15px;
+        }
+
+        .social-icons-footer a {
+            background: rgba(255,255,255,0.05);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--text-main);
+            transition: var(--transition);
+        }
+
+        .social-icons-footer a:hover {
+            background: var(--primary);
+            color: var(--bg-dark);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            padding-top: 20px;
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            nav ul { display: none; }
+            .hero h1 { font-size: 36px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- شريط التنقل العلوي -->
+    <header>
+        <div class="header-left">
+            <div class="menu-icon" id="openMenuBtn"><i class="fa-solid fa-bars"></i></div>
+            <a href="#" class="logo">Rama-Safwan</a>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#home">الرئيسية</a></li>
+                <li><a href="#products">العدسات الفاخرة</a></li>
+                <li><a href="#features">مميزاتنا</a></li>
+                <li><a href="#contact">تواصل معنا</a></li>
+            </ul>
+        </nav>
+        <div class="header-icons">
+            <div id="openCartBtn" style="position: relative; cursor: pointer;">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span class="cart-badge" id="cartCount">0</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- قائمة الجوال / القائمة الجانبية (ثلاث خطوط) -->
+    <div class="menu-drawer" id="menuDrawer">
+        <span class="close-menu" id="closeMenuBtn"><i class="fa-solid fa-xmark"></i></span>
+        <ul>
+            <li><a href="#home" onclick="toggleMenu()">الرئيسية</a></li>
+            <li><a href="#products" onclick="toggleMenu()">جميع العدسات</a></li>
+            <li><a href="#features" onclick="toggleMenu()">لماذا اختيارنا؟</a></li>
+            <li><a href="#contact" onclick="toggleMenu()">خدمة العملاء والتواصل</a></li>
+        </ul>
+    </div>
+
+    <!-- سلة المشتريات الجانبية -->
+    <div class="cart-drawer" id="cartDrawer">
+        <div class="cart-header">
+            <h3>سلة المشتريات</h3>
+            <span class="close-cart" id="closeCartBtn"><i class="fa-solid fa-xmark"></i></span>
+        </div>
+        <div class="cart-items" id="cartItemsContainer">
+            <p style="color: var(--text-muted); text-align: center; margin-top: 50px;">السلة فارغة حالياً</p>
+        </div>
+        <div class="cart-total">
+            <span>الإجمالي:</span>
+            <span id="cartTotalPrice" style="color: var(--primary);">0 ر.س</span>
+        </div>
+        <button class="btn" onclick="checkoutWhatsApp()">إتمام الطلب عبر واتساب</button>
+    </div>
+
+    <!-- واجهة الترحيب الضخمة -->
+    <section class="hero" id="home">
+        <h1>إطلالة ساحرة تليق بك مع <span>Rama-Safwan</span></h1>
+        <p>تشكيلة حصرية وراقيـة من عدسات العيون النسائية المصممة خصيصاً لتمنحك راحة فائقة وجمالاً طبيعياً يأسر الأنفاس.</p>
+        <a href="#products" class="btn">استكشفي العدسات الآن</a>
+    </section>
+
+    <!-- قسم مميزات المتجر (ابتكار واحترافية) -->
+    <section class="features-section" id="features">
+        <div class="features-grid">
+            <div class="feature-box">
+                <i class="fa-solid fa-shield-heart"></i>
+                <h3>حماية وأمان تام</h3>
+                <p>عدسات مرخصة ومطابقة لأعلى معايير الجودة الصحية العالمية لحماية العينين.</p>
+            </div>
+            <div class="feature-box">
+                <i class="fa-solid fa-feather"></i>
+                <h3>راحة فائقة طوال اليوم</h3>
+                <p>مصنوعة بمواد تسمح بمرور الأكسجين بنسبة عالية لمنع جفاف العين أثناء الارتداء الطويل.</p>
+            </div>
+            <div class="feature-box">
+                <i class="fa-solid fa-truck-fast"></i>
+                <h3>توصيل سريع وفوري</h3>
+                <p>نخدمك بأسرع وقت لضمان وصول طلبكِ بأفضل حال وبأناقة تغليف تليق بك.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم المنتجات الرئيسي -->
+    <div class="container" id="products">
+        <div class="section-title">
+            <h2>تشكيلة العدسات الفاخرة</h2>
+            <p>اخترنا لكِ أجمل الدرجات والألوان لتتألقي في كل المناسبات</p>
+        </div>
+
+        <div class="products-grid">
+            <!-- منتج 1 -->
+            <div class="product-card">
+                <div class="product-img-wrapper">
+                    <span class="tag">الأكثر مبيعاً</span>
+                    <img src="https://images.unsplash.com/photo-1596701780206-a564bb7c801a?auto=format&fit=crop&w=600&q=80" alt="عدسات لؤلؤة المساء" class="product-img">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">عدسات "لؤلؤة المساء"</h3>
+                    <p class="product-desc">لون طبيعي يضيف عمقاً وغموضاً خلاباً لنظرتك، مصممة خصيصاً للمناسبات والسهرات.</p>
+                    <div class="product-footer">
+                        <span class="product-price">190 ر.س</span>
+                        <button class="add-to-cart-btn" onclick="addToCart('عدسات لؤلؤة المساء', 190)">إضافة للسلة</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- منتج 2 -->
+            <div class="product-card">
+                <div class="product-img-wrapper">
+                    <span class="tag" style="background:#2ecc71; color:#fff;">جديد</span>
+                    <img src="https://images.unsplash.com/photo-1596701780206-a564bb7c801a?auto=format&fit=crop&w=600&q=80" alt="عدسات سحر الزمرد" class="product-img">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">عدسات "سحر الزمرد"</h3>
+                    <p class="product-desc">درجات أخضر ساحرة تمنح عينيك إشراقة حيوية ومريحة تماماً للارتداء اليومي.</p>
+                    <div class="product-footer">
+                        <span class="product-price">210 ر.س</span>
+                        <button class="add-to-cart-btn" onclick="addToCart('عدسات سحر الزمرد', 210)">إضافة للسلة</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- منتج 3 -->
+            <div class="product-card">
+                <div class="product-img-wrapper">
+                    <span class="tag" style="background:#e67e22; color:#fff;">فخم</span>
+                    <img src="https://images.unsplash.com/photo-1596701780206-a564bb7c801a?auto=format&fit=crop&w=600&q=80" alt="عدسات خيال ذهبي" class="product-img">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">عدسات "خيال ذهبي"</h3>
+                    <p class="product-desc">لمسة ذهبية دافئة تضفي نعومة وأناقة ملكية تناسب جميع ألوان البشرة.</p>
+                    <div class="product-footer">
+                        <span class="product-price">250 ر.س</span>
+                        <button class="add-to-cart-btn" onclick="addToCart('عدسات خيال ذهبي', 250)">إضافة للسلة</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- منتج 4 (مبتكر إضافي) -->
+            <div class="product-card">
+                <div class="product-img-wrapper">
+                    <span class="tag" style="background:#9b59b6; color:#fff;">إصدار محدود</span>
+                    <img src="https://images.unsplash.com/photo-1596701780206-a564bb7c801a?auto=format&fit=crop&w=600&q=80" alt="عدسات سموكي جراي" class="product-img">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">عدسات "سموكي جراي"</h3>
+                    <p class="product-desc">رمادي دخاني راقٍ يعكس الجرأة والجاذبية في إطلالة استثنائية لا تُنسى.</p>
+                    <div class="product-footer">
+                        <span class="product-price">230 ر.س</span>
+                        <button class="add-to-cart-btn" onclick="addToCart('عدسات سموكي جراي', 230)">إضافة للسلة</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- تذييل الصفحة الضخم -->
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="footer-col">
+                <h3>عن Rama-Safwan</h3>
+                <p>وجهتك الأولى المعتمدة لاقتناء أحدث وأرقى عدسات العيون النسائية بجودة عالمية وتصاميم تلامس الذوق الرفيع.</p>
+            </div>
+            <div class="footer-col">
+                <h3>روابط سريعة</h3>
+                <ul>
+                    <li><a href="#home">الرئيسية</a></li>
+                    <li><a href="#products">العدسات الفاخرة</a></li>
+                    <li><a href="#features">مميزاتنا</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>تواصل معنا</h3>
+                <p>رقم الجوال / واتساب: 0531384874</p>
+                <div class="social-icons-footer">
+                    <a href="https://instagram.com/32yt" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://twitter.com/7mvv4" target="_blank"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="https://wa.me/966531384874" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>جميع الحقوق محفوظة &copy; Rama-Safwan 2026 - تنفيذ واحترافية متكاملة</p>
+        </div>
+    </footer>
+
+    <!-- سكربت البرمجة التفاعلية للسلة والقائمة -->
+    <script>
+        // إدارة السلة
+        let cart = [];
+
+        const cartDrawer = document.getElementById('cartDrawer');
+        const openCartBtn = document.getElementById('openCartBtn');
+        const closeCartBtn = document.getElementById('closeCartBtn');
+        
+        openCartBtn.addEventListener('click', () => {
+            cartDrawer.classList.add('active');
+        });
+
+        closeCartBtn.addEventListener('click', () => {
+            cartDrawer.classList.remove('active');
+        });
+
+        // إدارة القائمة الجانبية (ثلاث خطوط)
+        const menuDrawer = document.getElementById('menuDrawer');
+        const openMenuBtn = document.getElementById('openMenuBtn');
+        const closeMenuBtn = document.getElementById('closeMenuBtn');
+
+        openMenuBtn.addEventListener('click', () => {
+            menuDrawer.classList.add('active');
+        });
+
+        closeMenuBtn.addEventListener('click', () => {
+            menuDrawer.classList.remove('active');
+        });
+
+        function toggleMenu() {
+            menuDrawer.classList.remove('active');
+        }
+
+        // إضافة المنتجات للسلة
+        function addToCart(name, price) {
+            cart.push({ name, price });
+            updateCartUI();
+            cartDrawer.classList.add('active');
+        }
+
+        function updateCartUI() {
+            const cartItemsContainer = document.getElementById('cartItemsContainer');
+            const cartCount = document.getElementById('cartCount');
+            const cartTotalPrice = document.getElementById('cartTotalPrice');
+
+            cartCount.textContent = cart.length;
+
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = '<p style="color: var(--text-muted); text-align: center; margin-top: 50px;">السلة فارغة حالياً</p>';
+                cartTotalPrice.textContent = '0 ر.س';
+                return;
+            }
+
+            cartItemsContainer.innerHTML = '';
+            let total = 0;
+
+            cart.forEach((item, index) => {
+                total += item.price;
+                cartItemsContainer.innerHTML += `
+                    <div class="cart-item">
+                        <span>${item.name}</span>
+                        <span>${item.price} ر.س</span>
+                    </div>
+                `;
+            });
+
+            cartTotalPrice.textContent = total + ' ر.س';
+        }
+
+        // إتمام الطلب وإرساله للواتساب
+        function checkoutWhatsApp() {
+            if (cart.length === 0) {
+                alert('السلة فارغة، يرجى إضافة منتجات أولاً.');
+                return;
+            }
+
+            let message = "مرحباً، أرغب في إتمام الطلب التالي من متجر Rama-Safwan:\n\n";
+            let total = 0;
+            cart.forEach(item => {
+                message += `- ${item.name} (${item.price} ر.س)\n`;
+                total += item.price;
+            });
+            message += `\nالإجمالي الكلي: ${total} ر.س`;
+
+            let url = `https://wa.me/966531384874?text=${encodeURIComponent(message)}`;
+            window.open(url, '_blank');
+        }
+    </script>
+</body>
+</html>
